@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Practice Reader</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header id="top">
+  <button id="tocBtn" title="Table of contents (Ctrl+K)" aria-label="Table of contents">☰</button>
+  <div id="crumb"></div>
+  <div id="progress"><span id="progText"></span><div class="bar"><i id="progFill"></i></div></div>
+  <button id="themeBtn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+</header>
+
+<nav id="tabs"><button data-tab="notes" class="on">Notes</button><button data-tab="editor">Editor</button></nav>
+
+<main id="main" data-tab="notes">
+  <section id="notes">
+    <div id="stepBar"></div>
+    <div id="intro" hidden></div>
+    <article id="md"></article>
+  </section>
+  <div id="split" title="Drag to resize"></div>
+  <section id="work">
+    <div id="cmWrap"></div>
+    <div id="runBar">
+      <button id="runBtn" class="primary" title="Run the editor (or the selected text)">▶ Run <kbd>Ctrl+Enter</kbd></button>
+      <button id="stopBtn" disabled title="Stop the running query (the database is restarted)">■ Stop</button>
+      <button id="resetBtn" title="Clear the editor">Clear</button>
+      <button id="resetDbBtn" title="Restore the original sample database">Reset DB</button>
+      <span id="status"></span>
+    </div>
+    <pre id="out" aria-live="polite"></pre>
+  </section>
+</main>
+
+<footer id="bottom">
+  <button id="prevBtn">◀ Prev</button>
+  <label><input type="checkbox" id="doneChk"> Mark done</label>
+  <button id="nextBtn">Next ▶</button>
+</footer>
+
+<div id="scrim" hidden></div>
+<aside id="toc" hidden>
+  <input id="tocSearch" type="search" placeholder="Search steps…" autocomplete="off">
+  <div id="tocTree"></div>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="content.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
